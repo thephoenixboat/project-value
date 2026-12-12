@@ -1,0 +1,165 @@
+/* Game I (Troas) only: header stage bar and metric strip, A/B/C option letters, the aqueduct section, Agrippa's
+   contractor data drop, the decision tools, the Imperial Archive room and presenter mode. Loaded after css/game.css.
+   Class names and ids are unchanged: the game logic and tools/regress.py depend on them. */
+
+/* ---- Header: stage bar + metric strip ---- */
+#hud { background: #0c1215f2; border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+#hud .row1 { padding: .55rem .9rem .15rem; font: 600 .62rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); gap: .7rem; }
+#hud .row1 .favour { border-color: #edd9ac70; color: var(--gold); font: 600 .62rem var(--sans); letter-spacing: .1em; padding: .22rem .6rem; }
+.stages { display: flex; flex: 1; gap: 6px; min-width: 0; }
+.stages span { flex: 1; min-width: 0; border-bottom: 2px solid #ffffff1a; padding: 0 0 6px; color: #98a3a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stages span b { font-weight: 500; margin-left: .35em; }
+.stages .now { border-color: var(--gold); color: var(--gold); }
+.stages .done { border-color: #71b8ad; color: var(--cyan); }
+.yr { white-space: nowrap; color: var(--soft); }
+#hud .tiles { gap: 0; padding: .35rem .9rem .3rem; }
+.tile { background: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; padding: .1rem .7rem; }
+.tile:first-child { border-left: 0; padding-left: 0; }
+.tile .k { font: 600 .56rem var(--sans); letter-spacing: .1em; color: var(--soft); }
+.tile .v { font: 400 1.35rem/1.15 var(--serif); color: var(--white); }
+.tile:first-child .v { color: var(--cyan); }
+.tile .d { font: .62rem var(--sans); color: var(--soft); }
+.tile.redline { box-shadow: none; } .tile.redline .k { color: var(--bad); }
+.tile.warn .v { color: var(--warn); }
+#hud .conds { gap: .4rem; padding: 0 .9rem .55rem; }
+.cond { flex-direction: row; align-items: baseline; justify-content: space-between; gap: .3rem; background: #141c20; border: 1px solid #ccc8b72e; border-radius: 99px; padding: .2rem .65rem; }
+.cond span { font: 600 .55rem var(--sans); letter-spacing: .08em; color: var(--soft); }
+.cond b { font: 400 .9rem var(--serif); color: var(--white); }
+.cond.warn { border-color: #e9b94980; } .cond.bad { border-color: #ef7b7f99; background: #ef7b7f14; }
+.tile.flash { animation: pvflash .8s ease; }
+@keyframes pvflash { 0% { background: #efc68a26; } 100% { background: transparent; } }
+#tiledetail { font: .8rem/1.5 var(--sans); color: var(--ice); padding: .1rem .9rem .7rem; }
+@media (min-width: 900px) { #hud .row1, #hud .tiles, #hud .conds, #tiledetail { max-width: 860px; margin-inline: auto; } }
+
+
+
+/* Decision: A/B/C option cards */
+.opts { counter-reset: opt; gap: .6rem; }
+.opts .opt:not(.addon) { padding-left: 3.6rem; }
+.opts .opt:not(.addon)::before { counter-increment: opt; content: counter(opt, upper-alpha); position: absolute; left: .9rem; top: .85rem; width: 32px; height: 32px;
+  border: 1px solid #dbc59760; border-radius: 50%; color: var(--gold); font: 14px/30px var(--serif); text-align: center; }
+.opts .opt[aria-pressed="true"]::before, .opts .opt[aria-checked="true"]::before { background: var(--gold); color: #1d1d15; }
+.p1gate { border: 1px solid var(--line); border-radius: 8px; background: #111a1f; font: .82rem/1.5 var(--sans); padding: .7rem .9rem; }
+.p1gate.bad { border-color: #ef7b7f80; background: #ef7b7f12; }
+
+
+/* The aqueduct, drawn as a section above each decision */
+.section { display: block; width: 100%; max-height: 104px; margin: .2rem 0 .9rem; }
+.section .water { animation: pvflow 4s linear infinite; }
+@keyframes pvflow { to { stroke-dashoffset: -130; } }
+
+/* Agrippa's contractor data drop: real documents, every format */
+.drop { gap: .7rem; padding: .5rem .2rem .9rem; margin: 0 -1rem; padding-left: 1rem; scrollbar-width: thin; }
+.drop .item { flex: 0 0 78%; border: 1px solid #d9c9a24d; border-radius: 4px; background: #f3ead8; color: #2a241a; padding: .8rem .9rem; font: .9rem/1.45 var(--serif);
+  box-shadow: 0 6px 18px #0006; transition: transform .2s, box-shadow .2s; }
+.drop .item .eyebrow { color: #7a6a45; font-size: .58rem; }
+.drop .item em { color: #5a4a2a; }
+.drop .item:nth-child(odd) { transform: rotate(-.6deg); } .drop .item:nth-child(3n) { transform: rotate(.8deg); font: .8rem/1.5 var(--pv-mono); background: #e9eef0; color: #1d2a30; }
+.drop .item:nth-child(4n) { background: #efe3c8; }
+.drop .item:hover { transform: translateY(-3px) rotate(0); box-shadow: 0 10px 24px #0008; }
+.drop .item.spotted { border: 2px solid var(--gold); box-shadow: 0 0 0 4px #efc68a40, 0 10px 24px #0008; transform: none; }
+@media (min-width: 900px) { .drop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin: 0; padding: .4rem 0 1rem; } .drop .item { flex: none; } }
+.itemdetail, .reveal { border-radius: 8px; padding: .8rem .95rem; }
+.itemdetail { border: 1px solid var(--line); background: #111a1f; }
+.reveal { border: 1px solid var(--gold); background: #efc68a10; }
+
+.pm { border: 1px solid var(--line); border-radius: 8px; background: #111a1f; }
+.pmrow.root { border-left-color: var(--bad); background: #ef7b7f12; }
+.vs div, .dq { border: 1px solid var(--line); border-radius: 6px; background: #111a1f; }
+.score { color: var(--gold); }
+.invite { border-left-color: var(--gold); }
+
+
+/* The Imperial Archive (Tacitus) keeps its ivory room; just the new type */
+body.architect .confirm { background: #111; color: #eeebe4; }
+body.architect .next { background: none; }
+body.architect .opts .opt::before { border-color: #b9ad92; color: #7a6a45; }
+body.architect .opts .opt[aria-pressed="true"]::before { background: #7a6a45; color: #f7f5f0; }
+body.architect #hud, body.architect #chatbar { filter: none; background: #eeebe4f2; border-color: #b9ad92; }
+body.architect #hud .row1, body.architect .stages span, body.architect .yr, body.architect .tile .k, body.architect .tile .d, body.architect .cond span { color: #6b6150; }
+body.architect .stages .now, body.architect #hud .row1 .favour { color: #7a5a20; border-color: #7a5a20; }
+body.architect .stages .done { color: #3f7d73; border-color: #3f7d73; }
+body.architect .tile .v, body.architect .cond b, body.architect #tiledetail { color: #111; }
+body.architect .tile { border-color: #b9ad92; }
+body.architect .cond { background: #f7f5f0; border-color: #b9ad92; }
+body.architect .cond.bad { background: #ef7b7f22; border-color: #c0484d; }
+body.architect #chatbar button.open { background: #f7f5f0; border-color: #b9ad92; color: #111; }
+body.architect #chatbar .q { color: #3f7d73; }
+@media (prefers-reduced-motion: reduce) { .section .water, .hero { animation: none; } }
+
+/* Phone: numerals only in the stage bar, stacked condition chips, wrapping tile labels */
+.tile .k { white-space: normal; line-height: 1.25; }
+.vs div div { border: 0; background: none; padding: 0; border-radius: 0; }
+@media (max-width: 560px) {
+  .stages span b { display: none; }
+  .stages span { text-align: center; }
+  #hud .row1 { gap: .5rem; }
+  .cond { flex-direction: column; align-items: flex-start; gap: 0; border-radius: 8px; padding: .2rem .5rem; }
+  .tile { padding: .1rem .45rem; }
+  .tile .v { font-size: 1.15rem; }
+}
+.itemdetail .chip, #app .chip { white-space: normal; text-align: left; max-width: 100%; }
+
+/* ---- Decision tools ---- */
+.curve { border: 1px solid var(--line); border-radius: 8px; background: #111a1f; padding: .85rem 1rem .9rem; margin: .9rem 0 .4rem; }
+.curvehead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; margin-bottom: .55rem; }
+.curve .legend { font: .7rem var(--sans); color: var(--soft); }
+.curve .crow { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .32rem .3rem; border-radius: 5px; }
+.curve .crow.sel { background: #25251f; }
+.curve .crow .letter { width: 24px; height: 24px; border: 1px solid #dbc59760; border-radius: 50%; color: var(--gold); font: 400 12px/22px var(--serif); text-align: center; }
+.curve .crow.sel .letter { background: var(--gold); color: #1d1d15; }
+.curve .track { position: relative; height: 14px; border-bottom: 1px dashed #ffffff1c; }
+.curve .track .band { position: absolute; top: 3px; height: 8px; border-radius: 4px; background: #92d5ca59; border: 1px solid #92d5ca; }
+.curve .crow.sel .track .band { background: #efc68a66; border-color: var(--gold); }
+.curve .track .mid { position: absolute; top: 0; width: 2px; height: 14px; background: var(--white); }
+.curve .track .ask { position: absolute; top: -4px; width: 0; height: 22px; border-left: 2px solid var(--gold); }
+.curve .crow .nums { font: .72rem var(--sans); color: var(--soft); white-space: nowrap; }
+.curve .crow.sel .nums { color: var(--white); }
+.scurve { width: 100%; height: auto; display: block; margin: .2rem 0; }
+.tbtns { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .7rem; }
+.tbtns .chip { color: var(--gold); border-color: #efc68a66; }
+.tbtns .chip span { color: var(--soft); }
+@media (max-width: 560px) { .curve .crow { grid-template-columns: 24px minmax(0, 1fr); } .curve .crow .nums { grid-column: 2; margin-top: -.2rem; font-size: .68rem; } }
+
+.pvmodal.wide .apanel { width: min(94vw, 780px); }
+.pvmodal .apanel h3 { font: 400 1.35rem var(--pv-serif); color: #fff; margin: 1.3rem 0 .4rem; }
+.pvmodal .apanel h2 { font-size: clamp(24px, 3.4vw, 34px); }
+.pvmodal .pv-outline { margin-top: .6rem; }
+.pvmodal .council { display: grid; gap: .6rem; margin: .9rem 0; }
+.cview { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: .75rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem .85rem; background: #141c20; }
+.cview.lead { border-color: #efc68a80; }
+.cview .av { width: 44px; height: 44px; }
+.cview .pick { display: inline-block; margin: .2rem .3rem .1rem 0; color: var(--pv-teal); font: 600 .72rem var(--pv-sans); letter-spacing: .12em; text-transform: uppercase; }
+.cview span { color: #e9e3d8; }
+.labpick { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin: .6rem 0 1rem; }
+.labpick label { display: grid; gap: .25rem; font: 600 .66rem var(--pv-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--pv-gold); flex: 1 1 240px; min-width: 0; }
+.labpick select { font: 15px var(--pv-sans); color: var(--pv-paper); background: #0b1215; border: 1px solid #7ca9ac80; border-radius: 6px; padding: .55rem .6rem; min-width: 0; max-width: 100%; }
+.matrix { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin: .8rem 0 1rem; max-width: 520px; }
+.matrix i { aspect-ratio: 1; border-radius: 2px; border: 1.5px solid var(--pv-gold); }
+.matrix i.mx { background: var(--pv-gold); }
+.matrix i.my { background: transparent; border-color: var(--pv-teal); }
+.matrix i.mt { border-color: #ffffff30; background: radial-gradient(circle, #c1c8c8 22%, transparent 26%); }
+.labtab { width: 100%; border-collapse: collapse; font: .88rem var(--pv-sans); margin-bottom: .8rem; }
+.labtab th, .labtab td { text-align: right; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
+.labtab th:first-child, .labtab td:first-child { text-align: left; color: var(--soft); }
+.labtab th { font: 400 1.1rem var(--pv-serif); color: var(--pv-gold); }
+
+.hudbtn { flex: none; border: 1px solid #8bc4c556; border-radius: 99px; background: none; color: var(--cyan); font: 600 .62rem var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: .22rem .6rem; cursor: pointer; min-height: 26px; }
+.hudbtn:hover { border-color: var(--cyan); }
+.hudbtn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+@media (max-width: 560px) { .hudbtn span { display: none; } .hudbtn::before { content: '?'; font-size: .8rem; } .hudbtn { padding: .2rem .5rem; } #hud .row1 .favour { padding: .22rem .45rem; } }
+.chip.rewind { display: block; width: 100%; margin-top: 1rem; white-space: normal; text-align: center; color: var(--gold); border-color: #efc68a66; border-style: dashed; }
+.chip.rewind .mono { color: var(--soft); font-size: .72rem; }
+body.architect .hudbtn { color: #3f7d73; border-color: #b9ad92; }
+
+/* Presenter mode: bigger type and a wider column for a room. Press P or use the field guide. */
+html:has(> body.present), body.present { font-size: 21px; }
+body.present #app { max-width: 1060px; }
+body.present .prompt { font-size: clamp(2rem, 3.6vw, 2.8rem); }
+body.present #hud .row1, body.present #hud .tiles, body.present #hud .conds, body.present #tiledetail { max-width: 1060px; }
+body.present .tile .v { font-size: 1.7rem; }
+body.present .opt { font-size: 1.08rem; }
+@media (max-width: 900px) { .stages span { letter-spacing: .06em; } .stages span b { margin-left: .25em; } }
+.scurve { height: 120px; }
+@media (max-width: 1300px) { body.present .stages span b { display: none; } body.present .stages span { text-align: center; } }
+

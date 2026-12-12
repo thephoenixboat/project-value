@@ -1,0 +1,126 @@
+/* Project Value: shared theme (from the Troas.html redesign).
+   Warm parchment-on-slate palette, EB Garamond display type, gold primary buttons, soft cards.
+   Every rule is scoped under .pv-* or a page class, so it can sit beside each game's own stylesheet
+   while the games are moved across one at a time. Fonts are the self-hosted ones in css/style.css. */
+:root {
+  --pv-ink: #0c1215; --pv-panel: #121c21; --pv-paper: #fff5e3; --pv-gold: #efc68a; --pv-gold-deep: #dfad66;
+  --pv-line: #e8d2af30; --pv-soft: #c1c8c8; --pv-teal: #92d5ca;
+  --pv-serif: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  --pv-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --pv-mono: "JetBrains Mono", Consolas, Menlo, monospace;
+}
+@keyframes pv-float { 0% { transform: translate(0, 45px); } 45% { opacity: .7; } 100% { transform: translate(50px, -110px); opacity: 0; } }
+@keyframes pv-dawn { to { transform: scale(1.055); } }
+@keyframes pv-rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---- Shared pieces ---- */
+.pv-eyebrow { display: block; font: 600 11px/1.55 var(--pv-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--pv-gold); }
+.pv-gold, .pv-outline, .pv-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 11px; cursor: pointer;
+  font: 600 11px var(--pv-sans); letter-spacing: .11em; text-transform: uppercase; text-decoration: none; border-radius: 4px;
+  transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.pv-gold, .pv-outline { min-height: 52px; padding: 0 24px; }
+.pv-gold { color: #201911; border: 0; background: linear-gradient(110deg, #f9dba5, var(--pv-gold-deep)); box-shadow: 0 3px 14px #0002; }
+.pv-gold:hover { color: #171007; background: #ffe4b5; box-shadow: 0 4px 26px #ffc46833; }
+.pv-outline { color: var(--pv-paper); border: 1px solid #edd9ac70; background: #0c121480; backdrop-filter: blur(10px); }
+.pv-outline:hover { border-color: var(--pv-gold); background: #292721; color: var(--pv-gold); }
+.pv-quiet { min-height: 42px; padding: 0 4px; font-size: 10px; letter-spacing: .14em; color: var(--pv-paper); background: none; border: 0; }
+.pv-quiet:hover { color: var(--pv-gold); }
+.pv-gold:active, .pv-outline:active { transform: translateY(1px); }
+.pv-gold:focus-visible, .pv-outline:focus-visible, .pv-quiet:focus-visible, .pv-card:focus-visible, .pv-faces button:focus-visible,
+:is(.aboutbox, .pvmodal) .x:focus-visible { outline: 2px solid var(--pv-teal); outline-offset: 3px; }
+.pv-coin { width: clamp(46px, 4.8vw, 74px); aspect-ratio: 1; flex: none; border: 1px solid #d0b47a8c; border-radius: 50%;
+  background-size: 280% auto; background-position: 11% 9%; box-shadow: inset 0 0 12px #0009; transition: .25s; }
+
+/* ---- Landing page ---- */
+.landing { position: fixed; inset: 0; z-index: 100; overflow-y: auto; overflow-x: hidden; isolation: isolate; background: #090e10;
+  color: var(--pv-paper); font: 16px/1.55 var(--pv-sans); -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+.landing.out { opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.landing .vista, .landing .veil, .landing .motes { position: fixed; inset: 0; pointer-events: none; }
+.landing .vista { background: url('../assets/img/aqueduct_sunset.jpg') center 43% / cover; z-index: -3; animation: pv-dawn 42s ease-in-out infinite alternate; }
+.landing .veil { z-index: -2; background: linear-gradient(180deg, #03080c8c, transparent 26%, #030c1114 50%, #080e12ce 77%, #080e12 97%),
+  linear-gradient(90deg, #070d12eb 0%, #0a0d10a1 30%, #0c101119 71%); }
+.landing .motes { z-index: -1; }
+.landing .motes i { position: absolute; width: 2px; height: 2px; border-radius: 100%; background: #fff5be; box-shadow: 0 0 6px 1px #ffd37c;
+  opacity: 0; animation: pv-float linear infinite; }
+.pv-top { display: flex; align-items: center; gap: 22px; padding: 0 4.4%; min-height: clamp(64px, 10svh, 100px); }
+.pv-brand { display: flex; align-items: center; gap: 12px; font: 400 19px var(--pv-serif); letter-spacing: .22em; text-transform: uppercase; color: var(--pv-gold); }
+.pv-brand svg { width: 32px; height: 32px; }
+.pv-top .spacer { flex: 1; }
+.pv-brand span, .pv-top .pv-quiet { white-space: nowrap; }
+.pv-top .pv-quiet { text-shadow: 0 1px 5px #000; }
+.pv-cover { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 3svh 8% 4svh; animation: pv-rise .75s ease-out; }
+.pv-place { display: flex; align-items: center; gap: 15px; letter-spacing: .25em; text-shadow: 0 1px 5px #000; }
+.pv-place::before { content: ''; width: 44px; height: 1px; background: var(--pv-gold); }
+.pv-place b { font-size: 7px; }
+.pv-cover h1 { font: 400 clamp(60px, min(8.6vw, 13svh), 140px)/.93 var(--pv-serif); letter-spacing: -.045em; margin: 22px 0; color: #fff; text-shadow: 0 4px 36px #0007; }
+.pv-cover h1 em { color: #f7d393; font-style: italic; }
+.pv-cover .tag { font: italic 400 clamp(20px, 1.65vw, 28px)/1.4 var(--pv-serif); color: #f7f0e5; text-shadow: 0 2px 5px #000; margin: 0 0 26px; }
+.pv-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.pv-actions .play { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid currentColor; border-radius: 50%; font-size: 8px; letter-spacing: 0; }
+.pv-games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 26px; width: min(100%, 980px); }
+.pv-card { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; text-align: left; text-decoration: none; cursor: pointer;
+  color: var(--pv-paper); background: #0c1214b8; backdrop-filter: blur(8px); border: 1px solid var(--pv-line); border-radius: 8px; padding: 14px 16px;
+  font: inherit; transition: border-color .2s, background .2s, transform .2s; }
+.pv-card:hover { border-color: #e7c283a0; background: #1a1f1fcc; transform: translateY(-2px); }
+.pv-card .n { grid-row: span 2; font: 400 28px/1 var(--pv-serif); color: var(--pv-gold); width: 2.1em; text-align: center; }
+.pv-card b { font: 400 20px/1.15 var(--pv-serif); color: #fff; }
+.pv-card span { font: 600 10px/1.5 var(--pv-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--pv-soft); }
+.pv-foot { margin: 0 7.9% 3svh; }
+.pv-rule { display: flex; align-items: center; gap: 24px; }
+.pv-rule::before, .pv-rule::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #dfbd8180); }
+.pv-rule::after { transform: rotate(180deg); }
+.pv-rule .pv-eyebrow { font-size: 10px; letter-spacing: .32em; }
+.pv-faces { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+.pv-faces button { display: flex; align-items: center; gap: 14px; text-align: left; font: 400 21px var(--pv-serif); color: var(--pv-paper);
+  background: none; border: 0; padding: 0; cursor: pointer; }
+.pv-faces button small { display: block; font: 600 9px/1.6 var(--pv-sans); letter-spacing: .16em; text-transform: uppercase; color: #bdc3c0; margin-top: 4px; }
+.pv-faces button:hover .pv-coin { border-color: #ffda90; box-shadow: 0 0 0 3px #e7c28330; transform: translateY(-3px); }
+.pv-note { margin: 14px 0 0; text-align: center; font: 600 10px var(--pv-sans); letter-spacing: .18em; text-transform: uppercase; color: #c1c8c8b0; }
+
+/* ---- About and sage profile panels (kept as .aboutbox for the regression suite) ---- */
+:is(.aboutbox, .pvmodal) { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 4vw; background: #03080bcc; backdrop-filter: blur(9px); }
+:is(.aboutbox, .pvmodal) .apanel { position: relative; width: min(92vw, 640px); max-height: 89svh; overflow-y: auto; background: var(--pv-panel); color: var(--pv-paper);
+  border: 1px solid #e9c89059; border-radius: 9px; padding: clamp(24px, 4vw, 46px); box-shadow: 0 30px 100px #0009; font: 16px/1.6 var(--pv-sans);
+  animation: pv-rise .28s; scrollbar-width: thin; }
+:is(.aboutbox, .pvmodal) .apanel h2 { font: 400 clamp(30px, 4vw, 40px)/1.08 var(--pv-serif); letter-spacing: -.02em; margin: 10px 0 16px; color: #fff; }
+:is(.aboutbox, .pvmodal) .apanel p { margin: 0 0 14px; color: #e9e3d8; }
+:is(.aboutbox, .pvmodal) .apanel strong { color: var(--pv-gold); font-weight: 600; }
+:is(.aboutbox, .pvmodal) .apanel .eyebrow { font: 600 11px var(--pv-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--pv-gold); }
+:is(.aboutbox, .pvmodal) .apanel .small { font: 12px/1.6 var(--pv-mono); color: var(--pv-soft); }
+:is(.aboutbox, .pvmodal) .x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+  background: #0a111699; color: var(--pv-paper); font-size: 22px; line-height: 1; }
+:is(.aboutbox, .pvmodal) .x:hover { color: var(--pv-gold); }
+:is(.aboutbox, .pvmodal) .statue { height: 220px; margin: 16px 0; border-radius: 6px; background-size: cover; background-position: center 14%;
+  display: flex; align-items: flex-end; padding: 14px 18px; font: italic 30px var(--pv-serif); color: var(--pv-gold); box-shadow: inset 0 -80px 60px -40px #000c; }
+:is(.aboutbox, .pvmodal) blockquote { margin: 0 0 18px; padding-left: 16px; border-left: 1px solid var(--pv-gold); font: italic 19px/1.45 var(--pv-serif); color: #f7dcad; }
+
+/* Trailer end card buttons pick up the new look */
+.trailerend .route { border-radius: 8px; border-color: var(--pv-line); background: #0c1214d0; }
+.trailerend .route:hover, .trailerend .route:focus-visible { border-color: var(--pv-gold); outline: 2px solid var(--pv-teal); }
+
+/* ---- Small screens ---- */
+@media (max-width: 860px) {
+  .pv-games { grid-template-columns: 1fr; gap: 9px; }
+  .pv-faces button { flex-direction: column; text-align: center; font-size: 15px; gap: 8px; }
+  .pv-faces button small { display: none; }
+}
+@media (max-width: 560px) {
+  .pv-top { gap: 14px; }
+  .pv-brand { font-size: 14px; gap: 8px; letter-spacing: .14em; } .pv-top .pv-quiet { letter-spacing: .08em; } .pv-brand svg { width: 26px; height: 26px; }
+  .pv-cover { padding: 2svh 6% 3svh; justify-content: flex-end; }
+  .pv-cover h1 { font-size: 15vw; margin: 16px 0; }
+  .pv-cover .tag { font-size: 19px; margin-bottom: 18px; }
+  .pv-place { gap: 8px; font-size: 9px; } .pv-place::before { width: 20px; }
+  .pv-actions { flex-direction: column; align-items: stretch; width: 100%; gap: 10px; }
+  .pv-gold, .pv-outline { min-height: 48px; padding: 0 16px; }
+  .pv-games { margin-top: 16px; }
+  .pv-card { padding: 11px 14px; } .pv-card b { font-size: 18px; }
+  .pv-foot { margin: 0 5% 3svh; }
+  .pv-faces { margin-top: 12px; } .pv-faces button { font-size: 13px; } .pv-faces .pv-coin { width: 12vw; }
+  .landing .vista { background-position: 40% center; }
+  .landing .veil { background: linear-gradient(0deg, #070d11 2%, #0a0e12bb 34%, #0a0e1244 80%, #090f12aa), linear-gradient(90deg, #070d1255, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .vista, .pv-cover, .aboutbox .apanel, .pvmodal .apanel { animation: none; }
+  .landing .motes { display: none; }
+}

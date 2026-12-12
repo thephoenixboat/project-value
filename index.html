@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#020A10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>The Aqueduct of Troas · Project Value</title>
+  <meta name="description" content="Can you deliver a successful capital project? Short interactive simulations of capital investment, programme performance and AI-assisted decisions. Start with the 90-second demo.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Project Value">
+  <meta property="og:title" content="The Aqueduct of Troas · Project Value">
+  <meta property="og:description" content="Can you deliver a successful capital project? Short interactive simulations of capital investment, programme performance and AI-assisted decisions. Start with the 90-second demo.">
+  <meta property="og:url" content="https://thephoenixboat.github.io/project-value/">
+  <meta property="og:image" content="https://thephoenixboat.github.io/project-value/assets/img/og_troas.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/troas.css">
+</head>
+<body>
+  <header id="hud" aria-label="Project status">
+    <div class="row1" id="hudrow"></div>
+    <div class="tiles" id="tiles" role="group" aria-label="Metrics: tap for detail"></div>
+    <div class="conds" id="conds" role="group" aria-label="Conditions: tap for detail"></div>
+    <div id="tiledetail" aria-live="polite"></div>
+  </header>
+  <main id="app" tabindex="-1" aria-live="polite"></main>
+
+  <nav id="chatbar" aria-label="Ask your sage"></nav>
+  <div id="sheet" role="dialog" aria-modal="true" aria-label="Chat with your sage">
+    <div class="scrim"></div>
+    <div class="panel">
+      <div class="head" id="sheethead"></div>
+      <div id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form id="ask" autocomplete="off"><input id="askinput" placeholder="Ask anything…" aria-label="Your question" enterkeyhint="send"><button type="submit">Ask</button></form>
+    </div>
+  </div>
+
+  <!-- Classic scripts, not modules: the game must run from file:// (see CLAUDE.md) -->
+  <script src="js/rng.js"></script>
+  <script src="js/content/risks.js"></script>
+  <script src="js/content/principles.js"></script>
+  <script src="js/content/levels.js"></script>
+  <script src="js/content/tacitus.js"></script>
+  <script src="js/content/epilogue.js"></script>
+  <script src="js/content/dispatches.js"></script>
+  <script src="js/content/rootcause.js"></script>
+  <script src="js/content/unlocks.js"></script>
+  <script src="js/content/topics.js"></script>
+  <script src="js/content/eggs.js"></script>
+  <script src="js/content/council.js"></script>
+  <script src="js/content/guide.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

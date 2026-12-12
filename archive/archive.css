@@ -1,0 +1,60 @@
+/* The Archive: Tacitus's reading room. Cream paper, ink, gold. */
+body.archivepage { background: #eeebe4; color: #1a1712; padding: 0; }
+#arc { max-width: 980px; margin: 0 auto; padding: calc(.8rem + env(safe-area-inset-top, 0px)) 1rem 2.5rem; }
+.ahead .back { color: #7a6a45; font-size: .72rem; letter-spacing: .12em; text-decoration: none; }
+.ahead .who { display: flex; align-items: center; gap: .8rem; margin-top: .8rem; }
+.ahead .who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 30% 30%; border: 1px solid #7a6a45; }
+.ahead h1 { color: #111; font-size: 2.4rem; margin: .1rem 0; }
+.archivepage .eyebrow { color: #7a6a45; }
+.ahead .lead { font-size: 1.08rem; font-style: italic; color: #2b261d; max-width: 40rem; }
+.ask { border: 1px solid #b9ad92; background: #f7f5f0; padding: .6rem .7rem; margin: 1rem 0; border-radius: 4px; }
+#alog { max-height: 46vh; overflow-y: auto; }
+#alog .m { margin: .4rem 0; font-size: .98rem; line-height: 1.45; }
+#alog .m.t::before { content: "Tacitus · "; font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; color: #7a6a45; text-transform: uppercase; }
+#alog .m.u { margin-left: auto; width: fit-content; max-width: 85%; background: #e2dccb; border: 1px solid #b9ad92; padding: .3rem .6rem; border-radius: 12px 12px 2px 12px; font-family: var(--mono); font-size: .8rem; }
+#alog .m a, .afoot a { color: #1c4f6e; }
+.achips { display: flex; gap: .35rem; overflow-x: auto; padding: .4rem 0; }
+.achips button { flex: none; background: none; border: 1px solid #b9ad92; color: #5a4a2a; border-radius: 99px; padding: .35rem .7rem; font: .82rem var(--serif); cursor: pointer; min-height: 36px; }
+#aform { display: flex; gap: .4rem; }
+#aform input { flex: 1; min-width: 0; background: #fff; color: #111; border: 1px solid #b9ad92; border-radius: 99px; padding: .55rem .9rem; font: 16px var(--mono); }
+#aform button { background: #111; color: #eeebe4; border: 0; border-radius: 99px; padding: 0 1rem; min-height: 44px; font-family: var(--mono); cursor: pointer; }
+.filters { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 .9rem; align-items: center; }
+.filters button { background: none; border: 1px solid #b9ad92; color: #5a4a2a; padding: .3rem .7rem; border-radius: 99px; font: .82rem var(--serif); cursor: pointer; min-height: 34px; }
+.filters button[aria-pressed="true"] { background: #111; color: #eeebe4; border-color: #111; }
+.filters input { flex: 1 1 10rem; min-width: 0; border: 1px solid #b9ad92; background: #fff; border-radius: 99px; padding: .4rem .8rem; font: 15px var(--mono); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: .9rem; }
+.card2 { background: #f7f5f0; border: 1px solid #b9ad92; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 1rem; transition: box-shadow .3s; }
+.card2.flash { box-shadow: 0 0 0 3px #7a6a45; }
+.card2 > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid #b9ad92; background: #04202e; }
+.card2 .cb { padding: .6rem .75rem .8rem; }
+.card2 .lens { font-family: var(--mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: #7a6a45; }
+.card2 h2 { color: #111; font-size: 1.22rem; margin: .15rem 0 .35rem; }
+.card2 .gist { margin: 0 0 .55rem; color: #1a1712; font-size: .97rem; }
+.card2 .src, .card2 .ex { font-size: .86rem; color: #3a3226; border-top: 1px dashed #c9bfa8; padding-top: .45rem; margin-top: .45rem; }
+.card2 .src b, .card2 .ex b { font-family: var(--mono); font-weight: 400; font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: #7a6a45; display: block; margin-bottom: .15rem; }
+.card2 .ex .exrow { display: grid; grid-template-columns: 72px minmax(0,1fr); gap: .5rem; align-items: start; margin-top: .3rem; }
+.card2 .ex .exrow.noimg { grid-template-columns: minmax(0,1fr); }
+.card2 .ex img { width: 72px; aspect-ratio: 16/9; object-fit: cover; border: 1px solid #b9ad92; }
+.card2 .ask1 { margin-top: .6rem; background: none; border: 1px solid #b9ad92; color: #5a4a2a; border-radius: 99px; padding: .25rem .7rem; font: .8rem var(--serif); cursor: pointer; }
+.empty { font-style: italic; color: #5a4a2a; }
+.afoot { margin-top: 1.6rem; font-size: .7rem; color: #5a4a2a; }
+.archivepage :focus-visible { outline: 2px solid #1c4f6e; outline-offset: 2px; }
+
+/* ---- Project Value look: the ivory reading room keeps its colours; shared type and controls from ../css/game.css ---- */
+body.archivepage { font-family: var(--sans); background: #eeebe4; color: #1a1712; }
+.ahead .back { font: 600 .66rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #7a5a20; }
+.ahead .back:hover { color: #111; }
+.ahead h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); letter-spacing: -.01em; }
+.archivepage .eyebrow { color: #7a5a20; }
+.ahead .lead { font: italic 1.3rem/1.45 var(--serif); }
+#alog .m.t::before { font: 600 .6rem var(--sans); letter-spacing: .16em; color: #7a5a20; }
+#alog .m.u { font-family: var(--sans); }
+.ask { border-radius: 8px; }
+.achips button, .filters button, .card2 .ask1 { font-family: var(--sans); font-size: .8rem; }
+.achips button:hover, .filters button:hover, .card2 .ask1:hover { border-color: #7a5a20; color: #111; }
+#aform input, .filters input { font-family: var(--sans); border-radius: 6px; }
+#aform button { font: 600 .72rem var(--sans); letter-spacing: .1em; text-transform: uppercase; border-radius: 6px; }
+.card2 { border-radius: 8px; }
+.card2 .lens, .card2 .src b, .card2 .ex b { font-family: var(--sans); font-weight: 600; letter-spacing: .14em; color: #7a5a20; }
+.card2 h2 { font-size: 1.45rem; line-height: 1.15; }
+.card2 .gist { font: 1.08rem/1.45 var(--serif); }
