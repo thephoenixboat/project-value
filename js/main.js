@@ -418,7 +418,7 @@ window.AQ = window.AQ || {};
     const mark = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h22M1 7h22M2 20V7m20 0v13M1 20h5m12 0h5M5 20v-3a7 7 0 0 1 14 0v3M12 7v3M6 8l2 3m10-3-2 3M2 14h3m14 0h3"/></svg>';
     const sages = Object.keys(AQ.SAGE_META);
     el.innerHTML = `<div class="vista"></div><div class="veil"></div><div class="motes" aria-hidden="true">${motes}</div>
-      <header class="pv-top"><div class="pv-brand">${mark}<span>Project Value</span></div><div class="spacer"></div>
+      <header class="pv-top"><div class="pv-brand">${mark}<div><span>Project Value</span><a href="https://thephoenixboat.github.io/DragonCraft615.github.io/" style="display:block;padding:4px 0;font:600 12px/1.3 system-ui;text-transform:none;letter-spacing:0;color:inherit">← Phoenix Boat home</a></div></div><div class="spacer"></div>
         <button class="pv-quiet" id="r-about">About</button><a class="pv-quiet" href="archive/index.html">The Archive</a></header>
       <div class="pv-cover">
         <span class="pv-eyebrow pv-place">Three games <b>◆</b> One question</span>
